@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>정영찬 | AI 엔지니어</title>
+<meta name="claude:search" content="AI 엔지니어 정영찬의 포트폴리오 페이지입니다. 소개, 대표 프로젝트인 AI 채용 자동화 시스템과 진행 중인 프로젝트, 기술, 자격증과 경력, 연락처를 한 페이지에서 봅니다. 선명한 남보라색 배경에 학사모와 두 눈, 장갑 낀 손으로 된 캐릭터가 키보드를 치고 수학 그래프를 그리는 그림이 있습니다. 개발자 포트폴리오, 이력 소개 페이지입니다. Portfolio page of AI engineer Youngchan Jung. One page with an introduction, the featured AI hiring automation project and work in progress, skills, credentials, and contact details. A vivid indigo page with a mascot made of a graduation cap, two eyes and gloved hands that types on a keyboard and plots a math curve. A developer portfolio and personal profile page.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="자율적인 멀티 에이전트로 사람이 하는 일을 줄이고, 충분한 검증을 거친 애플리케이션을 만드는 AI 엔지니어 정영찬의 포트폴리오입니다. Portfolio of Youngchan Jung, an AI engineer who builds verified applications where autonomous multi-agent systems take over human work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+  /* 배치: 왼쪽에 고정된 세로 길잡이, 오른쪽에 한 단 본문. 첫 화면은 인사말과 캐릭터가 나란히. */
+  :root {
+    color-scheme: dark;
+    --bg: #2a2ea6;
+    --bg-deep: #191b6e;
+    --panel: #373cc4;
+    --line: #666ce6;
+    --ink: #ffffff;
+    --ink-soft: #d3d6ff;
+    --accent: #ffd447;
+    --cool: #74e8ff;
+    --warm: #ff9fb2;
+    --font: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", "D2Coding", Consolas, monospace;
+    --measure: 40rem;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 1.0625rem; line-height: 1.75; word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+  /* 두 언어가 한 파일에 있고, 고른 쪽만 보인다. 기본은 한국어. */
+  .en { display: none; word-break: normal; }
+  .lang-en .en { display: inline; }
+  .lang-en .ko { display: none; }
+  a { color: var(--accent); text-underline-offset: 0.2em; }
+  a:focus-visible { outline: 2px solid var(--warm); outline-offset: 3px; border-radius: 3px; }
+  .wrap { max-width: 78rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .inner { padding-inline: 0.5rem; }
+
+  /* 머리 */
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1.4rem; flex-wrap: wrap; }
+  .brand { font-weight: 500; font-size: 1.2rem; letter-spacing: 0.04em; color: var(--ink-soft); }
+  .brand .en { text-transform: uppercase; letter-spacing: 0.08em; }
+  .top-links { display: flex; align-items: center; gap: 1.25rem; font-size: 0.95rem; }
+  .top-links a { color: var(--ink-soft); text-decoration: none; }
+  .top-links a:hover { color: var(--ink); }
+  .langs { display: none; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; font-family: var(--mono); font-size: 0.8rem; }
+  .js .langs { display: inline-flex; }
+  .langs button { padding: 0.3rem 0.7rem; border: 0; background: transparent; color: var(--ink-soft); font: inherit; cursor: pointer; }
+  .langs button:hover { background: var(--panel); color: var(--ink); }
+  .langs button[aria-pressed="true"] { background: var(--accent); color: var(--bg-deep); font-weight: 600; }
+  .langs button:focus-visible { outline: 2px solid var(--warm); outline-offset: -2px; }
+
+  /* 왼쪽 길잡이 */
+  .rail { display: none; }
+  .rail a { display: flex; align-items: center; gap: 0.6rem; padding: 0.28rem 0; font-family: var(--mono); font-size: 0.9rem; color: var(--ink-soft); text-decoration: none; transition: color 0.2s; }
+  .rail a::before { content: ""; width: 0; height: 2px; background: var(--accent); transition: width 0.25s ease; }
+  .rail a:hover { color: var(--ink); }
+  .rail a[aria-current="true"] { color: var(--accent); font-size: 1.05rem; }
+  .rail a[aria-current="true"]::before { width: 1.4rem; }
+  .rail a.child { padding-left: 1.1rem; font-size: 0.8rem; }
+  .rail a.child[aria-current="true"] { padding-left: 0; font-size: 0.92rem; }
+  .mini { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; padding-bottom: 0.5rem; font-family: var(--mono); font-size: 0.85rem; }
+  .mini a { color: var(--ink-soft); text-decoration: none; }
+  .mini a[aria-current="true"] { color: var(--accent); }
+
+  /* 첫 화면 */
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); column-gap: 2.5rem; align-items: center; padding-block: 3rem 4.5rem; }
+  .hero h1 { margin: 0; font-size: clamp(2.3rem, 5.4vw, 4rem); line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; color: var(--ink-soft); }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero .statement { max-width: 33rem; margin: 1.6rem 0 0; font-size: 1.15rem; color: var(--ink-soft); }
+  .hero .statement b { color: var(--ink); font-weight: 600; }
+  .cta { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
+  .cta a { padding: 0.5rem 1rem; border: 1px solid var(--accent); border-radius: 4px; font-family: var(--mono); font-size: 0.85rem; text-decoration: none; transition: background 0.2s, color 0.2s; }
+  .cta a:hover { background: var(--accent); color: var(--bg-deep); }
+  .hero h1, .hero .statement, .cta { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .hero .statement { animation-delay: 0.12s; }
+  .cta { animation-delay: 0.24s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+  /* 캐릭터 */
+  .buddy { width: 100%; height: auto; overflow: visible; animation: rise 0.9s 0.2s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .buddy .sheet rect { fill: var(--bg-deep); stroke: var(--line); stroke-width: 2; }
+  .buddy .axis { stroke: var(--line); stroke-width: 2; fill: none; stroke-linecap: round; }
+  .buddy .curve { stroke: var(--cool); stroke-width: 3.5; fill: none; stroke-linecap: round; }
+  .buddy .fx { fill: var(--ink-soft); font-family: var(--mono); font-size: 13px; }
+  .buddy .check { stroke: var(--accent); stroke-width: 4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .buddy .drift text { fill: var(--cool); font-family: var(--mono); font-size: 30px; font-weight: 500; animation: drift 7s ease-in-out infinite alternate; }
+  .buddy .drift text:nth-child(2n) { fill: var(--warm); animation-duration: 9s; animation-delay: -3s; }
+  .buddy .drift text:nth-child(3n) { fill: var(--accent); animation-duration: 11s; animation-delay: -5s; }
+  @keyframes drift { from { transform: translateY(-7px); opacity: 0.35; } to { transform: translateY(7px); opacity: 0.75; } }
+  .buddy .glove rect { fill: #ffffff; stroke: var(--bg-deep); stroke-width: 2.5; }
+  .buddy .glove .cuff { fill: var(--accent); }
+  .buddy .glove .seam { stroke: var(--line); stroke-width: 2; stroke-linecap: round; fill: none; }
+  .buddy .white { fill: #ffffff; stroke: var(--bg-deep); stroke-width: 2.5; }
+  .buddy .glint { fill: #ffffff; }
+  .buddy .pupil { fill: var(--bg-deep); }
+  .buddy .cap { fill: var(--bg-deep); stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+  .buddy .tassel { stroke: var(--accent); stroke-width: 3; fill: none; stroke-linecap: round; }
+  .buddy .tuft { fill: var(--accent); }
+  .buddy .kbd { fill: var(--panel); stroke: var(--line); stroke-width: 2; }
+  .buddy .key { fill: var(--bg); transition: fill 0.12s; }
+  .buddy .key.on { fill: var(--cool); }
+  .buddy .pencil-body { stroke: var(--accent); stroke-width: 7; stroke-linecap: round; }
+  .buddy .pencil-tip { stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
+  .buddy .eyes { transform-box: fill-box; transform-origin: center; }
+
+  /* 구역 공통 */
+  .block { padding-block: 4rem; border-top: 1px solid var(--line); }
+  .block > h2 { margin: 0 0 1.5rem; font-size: 2rem; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+  .block h3 { margin: 0 0 0.6rem; font-size: 1.45rem; line-height: 1.35; font-weight: 600; text-wrap: balance; }
+  .prose p { max-width: var(--measure); margin: 0 0 1rem; color: var(--ink-soft); }
+  .prose p:first-child { color: var(--ink); font-size: 1.2rem; line-height: 1.7; }
+  .intro { max-width: var(--measure); margin: 0; color: var(--ink-soft); }
+  [hidden] { display: none !important; }
+  .pager { display: none; margin: 3rem 0 0; font-family: var(--mono); font-size: 0.9rem; }
+
+  /* 스크립트가 켜져 있으면 왼쪽에서 고른 구역 하나만 보여 준다. 꺼져 있으면 모두 이어서 보인다. */
+  .js .pager { display: block; }
+  .js [data-view] { border-top: 0; padding-top: 1.5rem; }
+  .js [data-view]:focus { outline: none; }
+  .js [data-view]:not(.hero) { animation: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .js .hero { min-height: calc(100vh - 11rem); }
+  .tag { display: inline-block; margin-bottom: 0.8rem; font-family: var(--mono); font-size: 0.8rem; color: var(--warm); }
+
+  .pairs { margin: 2rem 0 0; display: grid; grid-template-columns: 12rem minmax(0, 1fr); column-gap: 2rem; row-gap: 1.5rem; }
+  .pairs dt { font-weight: 600; }
+  .pairs dd { margin: 0; max-width: var(--measure); color: var(--ink-soft); }
+  .pairs dd ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.35rem; }
+
+  /* 지식 그래프 */
+  .project-head { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; column-gap: 3rem; align-items: center; }
+  .kg { width: 100%; height: auto; overflow: visible; }
+  .kg .edge { stroke: var(--line); stroke-width: 1.5; fill: none; }
+  .kg .node { fill: var(--bg); stroke: var(--cool); stroke-width: 2; transform-box: fill-box; transform-origin: center; }
+  .kg .node.human { stroke: var(--warm); }
+  .kg text { font-size: 13px; font-weight: 500; fill: var(--ink-soft); }
+  .kg .signal { fill: var(--cool); opacity: 0; }
+  .js .kg.in .signal { opacity: 1; transition: opacity 0.4s 0.6s; }
+  .js .kg.in .node { animation: ping 0.6s ease-out; animation-delay: calc(var(--n) * 0.12s); }
+  @keyframes ping { 40% { transform: scale(1.7); } }
+
+  /* 채용 흐름 */
+  .flow { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.25rem; counter-reset: step; }
+  .flow li { position: relative; counter-increment: step; padding: 1rem 1rem 1.1rem; background: var(--panel); border-radius: 10px; min-height: 8.5rem; transition: transform 0.2s ease; }
+  .flow li:hover { transform: translateY(-3px); }
+  .flow li::before { content: counter(step); display: block; font-family: var(--mono); font-size: 0.85rem; font-weight: 600; color: var(--cool); margin-bottom: 0.35rem; }
+  .flow li:not(:nth-child(5n))::after { content: ""; position: absolute; top: 50%; right: -1.25rem; width: 1.25rem; height: 2px; background: var(--line); }
+  .flow b { display: block; font-size: 1.05rem; font-weight: 600; line-height: 1.4; }
+  .flow .note { display: block; margin-top: 0.35rem; font-size: 0.875rem; line-height: 1.55; color: var(--ink-soft); }
+  .flow li.gate { background: transparent; box-shadow: inset 0 0 0 2px var(--warm); }
+  .flow li.gate::before, .flow li.gate .note { color: var(--warm); }
+  .flow li.gate .note { font-weight: 500; }
+  /* 화면에 들어오면 신호가 1번부터 10번까지 한 번 지나간다 */
+  .js .flow.in li { animation: light 0.7s ease-out; animation-delay: calc(var(--i) * 150ms); }
+  .js .flow.in li:not(:nth-child(5n))::after { animation: wire 0.5s ease-out; animation-delay: calc(var(--i) * 150ms + 200ms); }
+  @keyframes light { 35% { box-shadow: 0 0 0 3px var(--cool); transform: translateY(-4px); } }
+  @keyframes wire { 50% { background: var(--cool); } }
+  .legend { margin: 1rem 0 0; font-size: 0.9rem; color: var(--ink-soft); }
+  .legend i { display: inline-block; width: 0.9rem; height: 0.9rem; border-radius: 3px; vertical-align: -0.1rem; margin-right: 0.4rem; }
+  .legend i.ai { background: var(--panel); }
+  .legend i.human { box-shadow: inset 0 0 0 2px var(--warm); margin-left: 1.25rem; }
+
+  /* 프로젝트 목록 */
+  .works { margin-top: 2rem; }
+  .work { display: grid; grid-template-columns: 12rem minmax(0, 1fr); column-gap: 2rem; padding-block: 1.5rem; border-top: 1px solid var(--line); }
+  .work:first-child { border-top: 0; padding-top: 0; }
+  .work h4 { margin: 0; font-size: 1.0625rem; font-weight: 600; line-height: 1.5; }
+  .work p { margin: 0; max-width: var(--measure); color: var(--ink-soft); }
+  .work .with { margin-top: 0.4rem; font-size: 0.9rem; }
+  .state { display: inline-block; margin-top: 0.5rem; padding: 0.05rem 0.55rem; font-family: var(--mono); font-size: 0.75rem; color: var(--cool); border: 1px solid currentColor; border-radius: 999px; }
+
+  footer { padding-block: 4rem; border-top: 1px solid var(--line); }
+  footer h2 { margin: 0 0 1.5rem; font-size: 2rem; font-weight: 600; }
+  footer p { margin: 0 0 0.4rem; font-family: var(--mono); font-size: 1rem; user-select: all; }
+  footer .small { margin-top: 1.5rem; font-family: var(--font); font-size: 0.9rem; color: var(--ink-soft); user-select: auto; }
+
+  @media (min-width: 72rem) {
+    .rail { display: block; position: fixed; top: 50%; transform: translateY(-50%); left: max(calc(env(safe-area-inset-left, 0px) + 1.5rem), calc((100vw - 78rem) / 2 + 1.5rem)); z-index: 5; }
+    .mini { display: none; }
+    main, footer { margin-left: 11rem; }
+  }
+  @media (max-width: 60rem) {
+    .hero { grid-template-columns: 1fr; row-gap: 2rem; padding-block: 2rem 3rem; }
+    .js .hero { min-height: 0; }
+    .buddy { max-width: 24rem; justify-self: center; }
+    .project-head { grid-template-columns: 1fr; row-gap: 1.5rem; }
+    .kg { max-width: 20rem; }
+    .flow { grid-template-columns: 1fr; gap: 0.75rem; padding-left: 1.25rem; border-left: 2px solid var(--line); }
+    .flow li { min-height: 0; }
+    .flow li:not(:nth-child(5n))::after { display: none; }
+  }
+  @media (max-width: 44rem) {
+    body { font-size: 1rem; }
+    .block { padding-block: 3rem; }
+    .pairs, .work { grid-template-columns: 1fr; row-gap: 0.4rem; }
+    .pairs dd { margin-bottom: 0.9rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .hero h1, .hero .statement, .cta, .buddy, .buddy .drift text, .js [data-view]:not(.hero) { animation: none; }
+    .js .flow.in li, .js .flow.in li:not(:nth-child(5n))::after, .js .kg.in .node { animation: none; }
+    .kg .signal, .js .kg.in .signal { display: none; }
+    .flow li:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap"><div class="inner">
+
+  <header class="top">
+    <span class="brand"><span class="ko" lang="ko">정영찬</span><span class="en" lang="en">Youngchan Jung</span></span>
+    <div class="top-links">
+      <a href="mailto:jwu0408@gmail.com"><span class="ko" lang="ko">메일</span><span class="en" lang="en">Email</span></a>
+      <a href="https://github.com/jwu0408-source">GitHub</a>
+      <div class="langs" role="group" aria-label="Language"><button type="button" data-set-lang="ko" aria-pressed="true">한국어</button><button type="button" data-set-lang="en" aria-pressed="false" lang="en">English</button></div>
+    </div>
+  </header>
+  <nav class="mini" aria-label="페이지 안 이동" data-aria-ko="페이지 안 이동" data-aria-en="On this page">
+      <a href="#hello"><span class="ko" lang="ko">인사</span><span class="en" lang="en">hello</span></a>
+      <a href="#about"><span class="ko" lang="ko">소개</span><span class="en" lang="en">about</span></a>
+      <a href="#projects"><span class="ko" lang="ko">프로젝트</span><span class="en" lang="en">projects</span></a>
+      <a href="#building" class="child"><span class="ko" lang="ko">만들고 있는 것</span><span class="en" lang="en">in progress</span></a>
+      <a href="#more" class="child"><span class="ko" lang="ko">다른 프로젝트</span><span class="en" lang="en">other projects</span></a>
+      <a href="#skills"><span class="ko" lang="ko">기술</span><span class="en" lang="en">skills</span></a>
+      <a href="#career"><span class="ko" lang="ko">자격·경력</span><span class="en" lang="en">credentials</span></a>
+      <a href="#contact"><span class="ko" lang="ko">연락처</span><span class="en" lang="en">contact</span></a>
+  </nav>
+  <nav class="rail" aria-label="페이지 안 이동" data-aria-ko="페이지 안 이동" data-aria-en="On this page">
+      <a href="#hello"><span class="ko" lang="ko">인사</span><span class="en" lang="en">hello</span></a>
+      <a href="#about"><span class="ko" lang="ko">소개</span><span class="en" lang="en">about</span></a>
+      <a href="#projects"><span class="ko" lang="ko">프로젝트</span><span class="en" lang="en">projects</span></a>
+      <a href="#building" class="child"><span class="ko" lang="ko">만들고 있는 것</span><span class="en" lang="en">in progress</span></a>
+      <a href="#more" class="child"><span class="ko" lang="ko">다른 프로젝트</span><span class="en" lang="en">other projects</span></a>
+      <a href="#skills"><span class="ko" lang="ko">기술</span><span class="en" lang="en">skills</span></a>
+      <a href="#career"><span class="ko" lang="ko">자격·경력</span><span class="en" lang="en">credentials</span></a>
+      <a href="#contact"><span class="ko" lang="ko">연락처</span><span class="en" lang="en">contact</span></a>
+  </nav>
+
+  <main>
+    <section class="hero" id="hello" data-view>
+      <div>
+        <h1><span class="ko" lang="ko">안녕하세요, <em>정영찬</em>입니다.</span><span class="en" lang="en">Hi, I'm <em>Youngchan</em>.</span></h1>
+        <p class="statement"><span class="ko" lang="ko">자율적인 멀티 에이전트로 사람이 하는 일은 줄이고, 충분한 검증을 거친 애플리케이션을 만드는 <b>AI 엔지니어</b>입니다.</span><span class="en" lang="en">I'm an <b>AI engineer</b> who builds applications where autonomous multi-agent systems take over human work, and thorough verification keeps the results trustworthy.</span></p>
+        <p class="cta"><a href="#projects"><span class="ko" lang="ko">프로젝트 보기</span><span class="en" lang="en">See projects</span></a><a href="https://github.com/jwu0408-source">GitHub</a></p>
+      </div>
+      <svg class="buddy" viewBox="0 0 460 430" role="img" aria-label="학사모와 두 눈, 장갑 낀 두 손으로 된 캐릭터가 키보드를 치다가, 연필을 들어 종이에 함수 그래프를 그립니다." data-aria-ko="학사모와 두 눈, 장갑 낀 두 손으로 된 캐릭터가 키보드를 치다가, 연필을 들어 종이에 함수 그래프를 그립니다." data-aria-en="A mascot made of a graduation cap, two eyes, and two gloved hands types on a keyboard, then picks up a pencil and plots a function on a sheet of paper.">
+        <g class="drift" aria-hidden="true">
+          <text x="392" y="84">∑</text><text x="296" y="62">∂</text><text x="412" y="206">π</text>
+          <text x="34" y="258">λ</text><text x="416" y="318">√</text><text x="58" y="356">∫</text>
+        </g>
+        <g class="sheet" transform="rotate(-5 106 116)">
+          <rect x="22" y="58" width="170" height="116" rx="10"/>
+          <path class="axis" d="M40 152 H176 M40 152 V74"/>
+          <path class="curve" id="b-curve" d="M46 140 C 66 86, 88 86, 106 118 S 144 152, 170 92"/>
+          <text class="fx" x="46" y="82">f(x)</text>
+          <path class="check" id="b-check" opacity="0" d="M150 70 l8 8 l16 -18"/>
+        </g>
+        <rect class="kbd" x="134" y="350" width="252" height="58" rx="10"/>
+          <rect class="key" x="146" y="360" width="18" height="10" rx="3"/>
+          <rect class="key" x="169" y="360" width="18" height="10" rx="3"/>
+          <rect class="key" x="192" y="360" width="18" height="10" rx="3"/>
+          <rect class="key" x="215" y="360" width="18" height="10" rx="3"/>
+          <rect class="key" x="238" y="360" width="18" height="10" rx="3"/>
+          <rect class="key" x="261" y="360" width="18" height="10" rx="3"/>
+          <rect class="key" x="284" y="360" width="18" height="10" rx="3"/>
+          <rect class="key" x="307" y="360" width="18" height="10" rx="3"/>
+          <rect class="key" x="330" y="360" width="18" height="10" rx="3"/>
+          <rect class="key" x="353" y="360" width="18" height="10" rx="3"/>
+          <rect class="key" x="158" y="374" width="18" height="10" rx="3"/>
+          <rect class="key" x="181" y="374" width="18" height="10" rx="3"/>
+          <rect class="key" x="204" y="374" width="18" height="10" rx="3"/>
+          <rect class="key" x="227" y="374" width="18" height="10" rx="3"/>
+          <rect class="key" x="250" y="374" width="18" height="10" rx="3"/>
+          <rect class="key" x="273" y="374" width="18" height="10" rx="3"/>
+          <rect class="key" x="296" y="374" width="18" height="10" rx="3"/>
+          <rect class="key" x="319" y="374" width="18" height="10" rx="3"/>
+          <rect class="key" x="342" y="374" width="18" height="10" rx="3"/>
+          <rect class="key" x="170" y="388" width="18" height="10" rx="3"/>
+          <rect class="key" x="193" y="388" width="18" height="10" rx="3"/>
+          <rect class="key" x="216" y="388" width="18" height="10" rx="3"/>
+          <rect class="key" x="239" y="388" width="18" height="10" rx="3"/>
+          <rect class="key" x="262" y="388" width="18" height="10" rx="3"/>
+          <rect class="key" x="285" y="388" width="18" height="10" rx="3"/>
+          <rect class="key" x="308" y="388" width="18" height="10" rx="3"/>
+          <rect class="key" x="331" y="388" width="18" height="10" rx="3"/>
+        <g id="b-body">
+          <path class="cap" d="M222 150 V172 Q260 186 298 172 V150 Z"/>
+          <path class="cap" d="M260 112 L338 138 L260 164 L182 138 Z"/>
+          <g id="b-tassel">
+            <path class="tassel" d="M260 138 L322 144 V182"/>
+            <path class="tuft" d="M315 182 H329 L326 202 H318 Z"/>
+          </g>
+          <g class="eyes" id="b-eyes">
+            <ellipse class="white" cx="232" cy="236" rx="24" ry="30"/>
+            <ellipse class="white" cx="288" cy="236" rx="24" ry="30"/>
+            <g id="b-pupil-l"><circle class="pupil" cx="232" cy="238" r="11"/><circle class="glint" cx="236" cy="233" r="3.2"/></g>
+            <g id="b-pupil-r"><circle class="pupil" cx="288" cy="238" r="11"/><circle class="glint" cx="292" cy="233" r="3.2"/></g>
+          </g>
+        </g>
+        <g id="b-hand-l" transform="translate(196 330)">
+          <g class="glove" id="b-glove-l"><g transform="scale(1.3)"><rect x="14.5" y="-16" width="13" height="24" rx="6.5" transform="rotate(-38 21 -6)"/><rect x="-19.5" y="2" width="13" height="25" rx="6.5"/><rect x="-6.5" y="4" width="13" height="27" rx="6.5"/><rect x="6.5" y="2" width="13" height="25" rx="6.5"/><rect x="-21" y="-24" width="42" height="36" rx="15"/><rect class="cuff" x="-19" y="-36" width="38" height="14" rx="7"/><path class="seam" d="M-7 -15 V-7 M0 -15 V-6 M7 -15 V-7"/></g></g>
+          <g id="b-pencil" opacity="0"><path class="pencil-body" d="M-2 -2 L-29 -38"/><path class="pencil-tip" d="M-30.5 -39.5 L-34 -44"/></g>
+        </g>
+        <g id="b-hand-r" transform="translate(324 330)">
+          <g class="glove"><g transform="scale(1.3)"><rect x="-27.5" y="-16" width="13" height="24" rx="6.5" transform="rotate(38 -21 -6)"/><rect x="-19.5" y="2" width="13" height="25" rx="6.5"/><rect x="-6.5" y="4" width="13" height="27" rx="6.5"/><rect x="6.5" y="2" width="13" height="25" rx="6.5"/><rect x="-21" y="-24" width="42" height="36" rx="15"/><rect class="cuff" x="-19" y="-36" width="38" height="14" rx="7"/><path class="seam" d="M-7 -15 V-7 M0 -15 V-6 M7 -15 V-7"/></g></g>
+        </g>
+      </svg>
+    </section>
+
+    <section class="block" id="about" data-view>
+      <h2><span class="ko" lang="ko">소개</span><span class="en" lang="en">About</span></h2>
+      <div class="prose">
+          <p><span class="ko" lang="ko">AI 시대에 중요한 것은 모델이 무엇을 할 수 있는가보다, 그 결과를 어디까지 믿고 맡길 수 있는가라고 생각합니다.</span><span class="en" lang="en">In the age of AI, I think the question that matters is less what a model can do and more how far its results can be trusted with real work.</span></p>
+          <p><span class="ko" lang="ko">그래서 저는 에이전트에게 일을 맡기되, 상태를 바꾸는 일과 최종 결정은 코드와 사람이 통제하도록 설계합니다. 어떤 방식이 더 나은지는 감으로 고르지 않고, 같은 조건에서 반복 측정한 결과로 정합니다.</span><span class="en" lang="en">So I hand work to agents, but I design the system so that code and people stay in control of state changes and final decisions. I don't pick an approach by feel. I measure the options repeatedly under the same conditions and decide from the results.</span></p>
+          <p><span class="ko" lang="ko">지금은 지식을 관계로 표현하는 온톨로지와, 회사 안에서 돌릴 수 있는 소형 언어 모델(SLM)로 에이전트가 일하는 범위를 넓히고 있습니다.</span><span class="en" lang="en">Right now I'm extending what agents can do with ontologies, which express knowledge as relationships, and small language models (SLMs) that can run inside a company.</span></p>
+      </div>
+      <dl class="pairs">
+          <dt><span class="ko" lang="ko">맡기기</span><span class="en" lang="en">Delegate</span></dt>
+          <dd><span class="ko" lang="ko">반복되는 판단과 문서 작업은 멀티 에이전트가 맡습니다.</span><span class="en" lang="en">Multi-agent systems take over repetitive judgment and document work.</span></dd>
+          <dt><span class="ko" lang="ko">검증하기</span><span class="en" lang="en">Verify</span></dt>
+          <dd><span class="ko" lang="ko">가짜 모델로 도는 자동 시험, 실제 모델로 도는 전 구간 시험, 반복 측정으로 확인합니다.</span><span class="en" lang="en">Automated tests on stub models, end-to-end tests on real models, and repeated measurement.</span></dd>
+          <dt><span class="ko" lang="ko">사람이 결정하기</span><span class="en" lang="en">People decide</span></dt>
+          <dd><span class="ko" lang="ko">게시, 합격, 선발처럼 되돌리기 어려운 결정은 사람이 합니다.</span><span class="en" lang="en">Decisions that are hard to undo, such as publishing, passing, and hiring, stay with a person.</span></dd>
+      </dl>
+      <p class="pager"><a href="#projects"><span class="ko" lang="ko">다음: 프로젝트</span><span class="en" lang="en">Next: projects</span></a></p>
+    </section>
+
+    <section class="block" id="projects" data-view>
+      <h2><span class="ko" lang="ko">프로젝트</span><span class="en" lang="en">Projects</span></h2>
+      <div class="project-head">
+        <div>
+          <span class="tag"><span class="ko" lang="ko">대표 프로젝트</span><span class="en" lang="en">Featured project</span></span>
+          <h3><span class="ko" lang="ko">AI 채용 자동화 시스템</span><span class="en" lang="en">AI hiring automation system</span></h3>
+          <p class="intro"><span class="ko" lang="ko">회사 문서를 올리면 에이전트가 채용 공고를 만들고, 지원자의 서류 평가, 코딩 테스트, 화상 면접, 종합 평가까지 이어서 진행합니다. AI는 근거와 의견을 내고, 결정은 사람이 합니다.</span><span class="en" lang="en">Upload a company document and agents write the job posting, then carry each applicant through resume screening, a coding test, a video interview, and a final report. The AI gives evidence and opinions. People make the decisions.</span></p>
+        </div>
+        <svg class="kg" viewBox="0 0 340 300" role="img" aria-label="회사 문서, 공고, 지원자, 이력서, 면접, 평가, 담당자가 관계로 이어진 지식 그래프" data-aria-ko="회사 문서, 공고, 지원자, 이력서, 면접, 평가, 담당자가 관계로 이어진 지식 그래프" data-aria-en="A knowledge graph linking company documents, job postings, applicants, resumes, interviews, evaluations, and the recruiter">
+          <path class="edge" d="M52 58 L176 34"/><path class="edge" d="M176 34 L292 92"/><path class="edge" d="M292 92 L246 184"/>
+          <path class="edge" d="M292 92 L132 150"/><path class="edge" d="M52 58 L132 150"/><path class="edge" d="M246 184 L176 262"/>
+          <path class="edge" d="M132 150 L176 262"/><path class="edge" d="M176 262 L54 236"/>
+          <circle class="signal" r="4.5"><animateMotion dur="9s" begin="1s" repeatCount="indefinite" path="M52 58 L176 34 L292 92 L132 150 L176 262 L54 236" keyPoints="0;0.2;0.4;0.65;0.85;1;1" keyTimes="0;0.16;0.32;0.52;0.68;0.82;1" calcMode="linear"/></circle>
+          <circle class="node" style="--n:0" cx="52" cy="58" r="7"/><circle class="node" style="--n:1" cx="176" cy="34" r="7"/>
+          <circle class="node" style="--n:2" cx="292" cy="92" r="7"/><circle class="node" style="--n:3" cx="246" cy="184" r="7"/>
+          <circle class="node" style="--n:4" cx="132" cy="150" r="7"/><circle class="node" style="--n:5" cx="176" cy="262" r="7"/>
+          <circle class="node human" style="--n:6" cx="54" cy="236" r="7"/>
+          <text x="52" y="36" text-anchor="middle"><tspan class="ko">회사 문서</tspan><tspan class="en">Company docs</tspan></text><text x="176" y="14" text-anchor="middle"><tspan class="ko">공고</tspan><tspan class="en">Posting</tspan></text>
+          <text x="306" y="78" text-anchor="start"><tspan class="ko">지원자</tspan><tspan class="en">Applicant</tspan></text><text x="262" y="189" text-anchor="start"><tspan class="ko">이력서</tspan><tspan class="en">Resume</tspan></text>
+          <text x="116" y="155" text-anchor="end"><tspan class="ko">면접</tspan><tspan class="en">Interview</tspan></text><text x="176" y="288" text-anchor="middle"><tspan class="ko">평가</tspan><tspan class="en">Evaluation</tspan></text>
+          <text x="54" y="262" text-anchor="middle"><tspan class="ko">담당자</tspan><tspan class="en">Recruiter</tspan></text>
+        </svg>
+      </div>
+      <ol class="flow">
+          <li style="--i:0"><b><span class="ko" lang="ko">문서 편입</span><span class="en" lang="en">Document intake</span></b><span class="note"><span class="ko" lang="ko">회사 문서를 분류하고 번역해 지식으로 편입</span><span class="en" lang="en">Classify and translate company documents into the knowledge base</span></span></li>
+          <li style="--i:1"><b><span class="ko" lang="ko">인력 요청</span><span class="en" lang="en">Staffing request</span></b><span class="note"><span class="ko" lang="ko">문서를 읽고 필요한 직무와 인원을 제안</span><span class="en" lang="en">Read the documents and propose roles and headcount</span></span></li>
+          <li style="--i:2"><b><span class="ko" lang="ko">공고 작성</span><span class="en" lang="en">Posting draft</span></b><span class="note"><span class="ko" lang="ko">공고 초안을 쓰고 코드 검사와 검토 LLM을 통과</span><span class="en" lang="en">Write the posting, then pass code checks and a reviewer LLM</span></span></li>
+          <li style="--i:3" class="gate"><b><span class="ko" lang="ko">공고 게시</span><span class="en" lang="en">Publish posting</span></b><span class="note"><span class="ko" lang="ko">사람이 결정</span><span class="en" lang="en">A person decides</span></span></li>
+          <li style="--i:4"><b><span class="ko" lang="ko">서류 평가</span><span class="en" lang="en">Resume screening</span></b><span class="note"><span class="ko" lang="ko">이력서를 회사 문서와 대조해 근거와 함께 평가</span><span class="en" lang="en">Compare each resume with company documents and cite evidence</span></span></li>
+          <li style="--i:5" class="gate"><b><span class="ko" lang="ko">1차 합격 선택</span><span class="en" lang="en">First-round pick</span></b><span class="note"><span class="ko" lang="ko">사람이 결정</span><span class="en" lang="en">A person decides</span></span></li>
+          <li style="--i:6"><b><span class="ko" lang="ko">코딩 테스트</span><span class="en" lang="en">Coding test</span></b><span class="note"><span class="ko" lang="ko">3문항, 테스트케이스 실행으로 채점</span><span class="en" lang="en">3 problems, graded by running test cases</span></span></li>
+          <li style="--i:7"><b><span class="ko" lang="ko">화상 면접</span><span class="en" lang="en">Video interview</span></b><span class="note"><span class="ko" lang="ko">10문항, 답변에 따라 꼬리 질문</span><span class="en" lang="en">10 questions, with follow-ups based on the answers</span></span></li>
+          <li style="--i:8"><b><span class="ko" lang="ko">종합 평가</span><span class="en" lang="en">Final evaluation</span></b><span class="note"><span class="ko" lang="ko">지원자별 보고서와 순위</span><span class="en" lang="en">A report and ranking for each applicant</span></span></li>
+          <li style="--i:9" class="gate"><b><span class="ko" lang="ko">최종 선발</span><span class="en" lang="en">Final selection</span></b><span class="note"><span class="ko" lang="ko">사람이 결정</span><span class="en" lang="en">A person decides</span></span></li>
+      </ol>
+      <p class="legend"><i class="ai"></i><span class="ko" lang="ko">에이전트가 진행</span><span class="en" lang="en">Run by agents</span><i class="human"></i><span class="ko" lang="ko">사람이 결정</span><span class="en" lang="en">Decided by a person</span></p>
+      <dl class="pairs">
+          <dt><span class="ko" lang="ko">공고 자동화</span><span class="en" lang="en">Posting automation</span></dt>
+          <dd><span class="ko" lang="ko">회사 문서(PDF)를 올리면 감독 LLM이 도구 19개를 골라 쓰며 문서를 분류하고, 필요한 직무와 인원을 제안하고, 공고 초안을 씁니다. 초안은 차별 표현, 기밀 낱말, 인원 수를 코드로 검사한 뒤 검토 LLM을 한 번 더 거칩니다. 게시 버튼은 사람이 누릅니다.</span><span class="en" lang="en">When a company document (PDF) is uploaded, a supervisor LLM chooses among 19 tools to classify it, propose roles and headcount, and draft the posting. Code checks the draft for biased wording, confidential terms, and headcount, and a reviewer LLM reads it once more. A person presses Publish.</span></dd>
+          <dt><span class="ko" lang="ko">화상 면접</span><span class="en" lang="en">Video interview</span></dt>
+          <dd><span class="ko" lang="ko">지원자의 답변 점수와 질문과의 관련도에 따라 꼬리 질문, 재질문, 주제 전환을 정합니다. 연결이 끊겨도 같은 문항에서 다시 시작합니다. 질문에 정답이 새지 않도록 문서를 질문 생성용과 평가 전용으로 나눠 검색합니다.</span><span class="en" lang="en">The interview chooses a follow-up, a rephrased question, or a new topic from the answer's score and its relevance to the question. If the connection drops, it resumes at the same question. Documents are split into question-writing and grading-only sections so answers never leak into questions.</span></dd>
+          <dt><span class="ko" lang="ko">안전하게 맡기기</span><span class="en" lang="en">Safe delegation</span></dt>
+          <dd><span class="ko" lang="ko">LLM은 판단과 초안만 맡습니다. 문서 저장은 잠금, 스냅샷, 검증, 실패 시 롤백으로 이어지는 코드 트랜잭션으로만 할 수 있습니다. 기밀 문서 원문은 사내 모델만 읽고, 외부 LLM에는 개인정보를 가린 글만 보냅니다.</span><span class="en" lang="en">The LLM only judges and drafts. Documents can be saved only through a code transaction: lock, snapshot, verify, and roll back on failure. Confidential originals are read only by the in-house model, and external LLMs receive text with personal details masked.</span></dd>
+          <dt><span class="ko" lang="ko">측정으로 정하기</span><span class="en" lang="en">Decided by measurement</span></dt>
+          <dd><span class="ko" lang="ko">면접을 LLM이 이끄는 방식과 코드가 이끄는 방식을 둘 다 만들어, 가상 지원자 3명으로 3회씩 비교했습니다. 점수 차이는 우열을 가릴 수 없었고 정답 누출은 0건, LLM 호출은 약 2배였습니다.</span><span class="en" lang="en">I built the interview both ways, led by an LLM and led by code, and ran each 3 times with 3 simulated applicants. The score difference was too small to call, no answers leaked, and the LLM-led version made about twice as many LLM calls.</span></dd>
+          <dt><span class="ko" lang="ko">규모</span><span class="en" lang="en">Scale</span></dt>
+          <dd><span class="ko" lang="ko">LangGraph 그래프 9개, 서버 코드 파이썬 파일 120개(약 1만 7천 줄), 테이블 80여 개, 자동 시험 약 500개.</span><span class="en" lang="en">9 LangGraph graphs, 120 Python files of server code (about 17,000 lines), more than 80 tables, and about 500 automated tests.</span></dd>
+          <dt><span class="ko" lang="ko">맡은 일</span><span class="en" lang="en">My role</span></dt>
+          <dd><span class="ko" lang="ko">2인 팀에서 웹 화면을 제외한 시스템 설계 전체를 맡았습니다. 구현은 AI 코딩 도구로 하고, 직접 실행하고 측정해 검증했습니다.</span><span class="en" lang="en">On a two-person team I owned the whole system design except the web screens. I implemented it with AI coding tools, then ran and measured it myself to verify the results.</span></dd>
+          <dt><span class="ko" lang="ko">코드</span><span class="en" lang="en">Code</span></dt>
+          <dd><span class="ko" lang="ko"><a href="https://github.com/jwu0408-source/Finalproject">채용 시스템 저장소</a>, <a href="https://github.com/jwu0408-source/-Fianlproject-">문서 편입 에이전트 저장소</a></span><span class="en" lang="en"><a href="https://github.com/jwu0408-source/Finalproject">Hiring system repository</a>, <a href="https://github.com/jwu0408-source/-Fianlproject-">Document intake agent repository</a></span></dd>
+      </dl>
+      <p class="pager"><a href="#building"><span class="ko" lang="ko">다음: 만들고 있는 것</span><span class="en" lang="en">Next: in progress</span></a></p>
+    </section>
+
+    <section class="block" id="building" data-view>
+      <h2><span class="ko" lang="ko">지금 만들고 있는 것</span><span class="en" lang="en">What I'm building now</span></h2>
+      <p class="intro"><span class="ko" lang="ko">벡터 검색은 비슷한 글을 찾지만 관계를 따라가지는 못합니다. 그래서 지식을 관계로 표현하는 온톨로지와, 회사 안에서 돌릴 수 있는 소형 언어 모델로 에이전트를 만들고 있습니다.</span><span class="en" lang="en">Vector search finds similar text but cannot follow relationships. So I'm building agents on ontologies, which express knowledge as relationships, and on small language models that can run inside a company.</span></p>
+      <div class="works">
+          <article class="work"><div><h4><span class="ko" lang="ko">서울시 CCTV 사각지대 탐지와 안전망 보강 위치 추천 에이전트</span><span class="en" lang="en">Seoul CCTV blind-spot detection and safety-coverage recommendation agent</span></h4><span class="state"><span class="ko" lang="ko">기획 단계</span><span class="en" lang="en">Planning</span></span></div><div><p><span class="ko" lang="ko">서울시 CCTV 공공데이터를 행정동, 보호구역, 관리 기관과의 관계로 모델링해, CCTV가 닿지 않는 사각지대를 찾고 안전망 보강이 필요할 것으로 예상되는 곳을 추천하는 에이전트입니다. 사각지대의 기준 같은 규칙은 프롬프트가 아니라 온톨로지에 정의해, 같은 질문에 항상 같은 답이 나오도록 설계하고 있습니다.</span><span class="en" lang="en">An agent that models Seoul's public CCTV data as relationships among districts, protected zones, and managing agencies, finds blind spots no camera covers, and recommends where coverage is likely to be needed next. Rules such as what counts as a blind spot are defined in the ontology, not the prompt, so the same question always gets the same answer.</span></p></div></article>
+          <article class="work"><div><h4><span class="ko" lang="ko">항공편 지연 대응 GraphRAG 에이전트</span><span class="en" lang="en">Flight-delay GraphRAG agent</span></h4><span class="state"><span class="ko" lang="ko">설계 단계</span><span class="en" lang="en">Design</span></span></div><div><p><span class="ko" lang="ko">미국 국내선의 공항, 노선, 항공편 관계를 그래프로 모델링해, 지연이 적은 노선을 추천하고 환승 실패 위험을 계산하는 에이전트입니다. 요구사항 정의(기능 18개)와 운항 기록 54만 건 확보를 마쳤고, 그래프 모델링을 진행하고 있습니다.</span><span class="en" lang="en">An agent that models US domestic airports, routes, and flights as a graph, recommends routes with fewer delays, and calculates the risk of missing a connection. Requirements (18 features) and 540,000 flight records are in place, and graph modeling is under way.</span></p></div></article>
+          <article class="work"><div><h4><span class="ko" lang="ko">소형 언어 모델(SLM) 에이전트</span><span class="en" lang="en">Small language model (SLM) agents</span></h4><span class="state"><span class="ko" lang="ko">실험 중</span><span class="en" lang="en">Experimenting</span></span></div><div><p><span class="ko" lang="ko">로컬에서 도는 소형 모델로 같은 영화 Q&amp;A 에이전트를 CrewAI와 PydanticAI로 각각 구현했고, 모델에 따라 도구 호출 여부가 달라지는 것을 확인했습니다. 채용 시스템에서는 사내 모델의 크기와 컨텍스트 길이를 측정해 정했습니다. 다음 단계는 도메인 데이터로 하는 미세조정입니다.</span><span class="en" lang="en">I built the same movie Q&amp;A agent in both CrewAI and PydanticAI on small local models and saw that tool calling depends on the model. In the hiring system I measured in-house model size and context length before choosing them. The next step is fine-tuning on domain data.</span></p><p class="with"><span class="ko" lang="ko"><a href="https://github.com/jwu0408-source/SLM">실험 코드</a></span><span class="en" lang="en"><a href="https://github.com/jwu0408-source/SLM">Experiment code</a></span></p></div></article>
+      </div>
+      <p class="pager"><a href="#more"><span class="ko" lang="ko">다음: 다른 프로젝트</span><span class="en" lang="en">Next: other projects</span></a></p>
+    </section>
+
+    <section class="block" id="more" data-view>
+      <h2><span class="ko" lang="ko">다른 프로젝트</span><span class="en" lang="en">Other projects</span></h2>
+      <div class="works">
+          <article class="work"><h4><span class="ko" lang="ko">arXiv 논문 벡터 검색</span><span class="en" lang="en">arXiv paper vector search</span></h4><div><p><span class="ko" lang="ko">arXiv 논문을 수집하고 PDF에서 섹션과 표를 추출해, 임베딩으로 검색하는 서비스입니다. 수집 파이프라인과 검색 화면으로 구성했습니다.</span><span class="en" lang="en">A service that collects arXiv papers, extracts sections and tables from the PDFs, and searches them by embedding. It has an ingestion pipeline and a search page.</span></p><p class="with"><span class="ko" lang="ko">FastAPI, PostgreSQL(pgvector), OpenAI 임베딩, Docker. <a href="https://github.com/jwu0408-source/Arxiv-Searching">코드</a></span><span class="en" lang="en">FastAPI, PostgreSQL (pgvector), OpenAI embeddings, Docker. <a href="https://github.com/jwu0408-source/Arxiv-Searching">Code</a></span></p></div></article>
+          <article class="work"><h4><span class="ko" lang="ko">연락처 관리 API 서버</span><span class="en" lang="en">Contact management API server</span></h4><div><p><span class="ko" lang="ko">기술 요구사항 문서를 먼저 쓰고, API 13개와 로그인을 구현한 뒤 자동 시험으로 검증했습니다.</span><span class="en" lang="en">I wrote the technical requirements first, built 13 API endpoints and login, then verified them with automated tests.</span></p><p class="with"><span class="ko" lang="ko">FastAPI, SQLAlchemy, PostgreSQL, pytest. <a href="https://github.com/jwu0408-source/project2">코드</a></span><span class="en" lang="en">FastAPI, SQLAlchemy, PostgreSQL, pytest. <a href="https://github.com/jwu0408-source/project2">Code</a></span></p></div></article>
+          <article class="work"><h4><span class="ko" lang="ko">은행 고객 불만족 예측</span><span class="en" lang="en">Bank customer dissatisfaction prediction</span></h4><div><p><span class="ko" lang="ko">불만족 고객이 3.96%뿐인 7만 6천 건의 데이터로 5개 모델을 비교했습니다. 결과가 이상한 모델의 설정을 하나씩 대조해 빠진 파라미터를 찾았고, 불만족 고객 591명 중 450명을 찾아냈습니다.</span><span class="en" lang="en">I compared 5 models on 76,000 records where only 3.96% of customers were dissatisfied. By checking one odd model's settings line by line I found a missing parameter, and the final model found 450 of 591 dissatisfied customers.</span></p><p class="with"><span class="ko" lang="ko">scikit-learn, XGBoost, LightGBM.</span><span class="en" lang="en">scikit-learn, XGBoost, LightGBM.</span></p></div></article>
+      </div>
+      <p class="pager"><a href="#skills"><span class="ko" lang="ko">다음: 기술</span><span class="en" lang="en">Next: skills</span></a></p>
+    </section>
+
+    <section class="block" id="skills" data-view>
+      <h2><span class="ko" lang="ko">기술</span><span class="en" lang="en">Skills</span></h2>
+      <dl class="pairs">
+          <dt><span class="ko" lang="ko">에이전트</span><span class="en" lang="en">Agents</span></dt>
+          <dd><span class="ko" lang="ko">LangGraph, LangChain, Claude API, Ollama, CrewAI, PydanticAI</span><span class="en" lang="en">LangGraph, LangChain, Claude API, Ollama, CrewAI, PydanticAI</span></dd>
+          <dt><span class="ko" lang="ko">검색(RAG)</span><span class="en" lang="en">Retrieval (RAG)</span></dt>
+          <dd><span class="ko" lang="ko">하이브리드 검색(BM25와 임베딩, RRF), pgvector, HyDE, RAG-Fusion, 의미적 라우팅</span><span class="en" lang="en">Hybrid search (BM25 and embeddings, RRF), pgvector, HyDE, RAG-Fusion, semantic routing</span></dd>
+          <dt><span class="ko" lang="ko">백엔드와 DB</span><span class="en" lang="en">Backend and DB</span></dt>
+          <dd><span class="ko" lang="ko">Python, FastAPI, PostgreSQL, Redis, Celery, Docker</span><span class="en" lang="en">Python, FastAPI, PostgreSQL, Redis, Celery, Docker</span></dd>
+          <dt><span class="ko" lang="ko">평가와 추적</span><span class="en" lang="en">Evaluation and tracing</span></dt>
+          <dd><span class="ko" lang="ko">pytest, LangSmith, LLM-as-a-Judge, 반복 측정</span><span class="en" lang="en">pytest, LangSmith, LLM-as-a-Judge, repeated measurement</span></dd>
+          <dt><span class="ko" lang="ko">머신러닝</span><span class="en" lang="en">Machine learning</span></dt>
+          <dd><span class="ko" lang="ko">scikit-learn, XGBoost, LightGBM, PyTorch</span><span class="en" lang="en">scikit-learn, XGBoost, LightGBM, PyTorch</span></dd>
+          <dt><span class="ko" lang="ko">개발 중인 스택</span><span class="en" lang="en">In development</span></dt>
+          <dd><span class="ko" lang="ko">온톨로지와 지식 그래프, 그래프 DB, GraphRAG, 소형 언어 모델(SLM) 미세조정</span><span class="en" lang="en">Ontologies and knowledge graphs, graph databases, GraphRAG, small language model (SLM) fine-tuning</span></dd>
+      </dl>
+      <p class="pager"><a href="#career"><span class="ko" lang="ko">다음: 자격·경력</span><span class="en" lang="en">Next: credentials</span></a></p>
+    </section>
+
+    <section class="block" id="career" data-view>
+      <h2><span class="ko" lang="ko">자격증과 경력</span><span class="en" lang="en">Credentials and experience</span></h2>
+      <dl class="pairs">
+          <dt><span class="ko" lang="ko">자격증</span><span class="en" lang="en">Certifications</span></dt>
+          <dd><ul><li><span class="ko" lang="ko">정보처리기사, 2026년 12월 취득 예정</span><span class="en" lang="en">Engineer Information Processing (Korea), expected December 2026</span></li><li><span class="ko" lang="ko">IELTS 6.5, 2024년 6월</span><span class="en" lang="en">IELTS 6.5, June 2024</span></li></ul></dd>
+          <dt><span class="ko" lang="ko">교육</span><span class="en" lang="en">Training</span></dt>
+          <dd><ul><li><span class="ko" lang="ko">메가스터디 AI 캠퍼스, 빅데이터 분석 및 AI(머신·딥러닝) 활용 개발 전문가 취업캠프, 2026년 5월 ~ 11월</span><span class="en" lang="en">Megastudy AI Campus, Big Data Analysis and AI (Machine and Deep Learning) Developer Bootcamp, May to November 2026</span></li></ul></dd>
+          <dt><span class="ko" lang="ko">학력</span><span class="en" lang="en">Education</span></dt>
+          <dd><ul><li><span class="ko" lang="ko">성결대학교 물류학과</span><span class="en" lang="en">Sungkyul University, Department of Logistics</span></li></ul></dd>
+          <dt><span class="ko" lang="ko">경력</span><span class="en" lang="en">Experience</span></dt>
+          <dd><ul><li><span class="ko" lang="ko">HK Marine, 물류 담당, 2020년 8월 ~ 12월</span><span class="en" lang="en">HK Marine, logistics coordinator, August to December 2020</span></li></ul></dd>
+      </dl>
+      <p class="pager"><a href="#contact"><span class="ko" lang="ko">다음: 연락처</span><span class="en" lang="en">Next: contact</span></a></p>
+    </section>
+  </main>
+
+  <footer id="contact" data-view>
+    <h2><span class="ko" lang="ko">연락처</span><span class="en" lang="en">Contact</span></h2>
+    <p>jwu0408@gmail.com</p>
+    <p><a href="https://github.com/jwu0408-source">github.com/jwu0408-source</a></p>
+    <p class="small"><span class="ko" lang="ko">정영찬, 서울</span><span class="en" lang="en">Youngchan Jung, Seoul</span></p>
+  </footer>
+
+</div></div>
+<script>
+  (function () {
+    var root = document.documentElement;
+    root.classList.add('js');
+
+    // 언어: 고른 값을 이 브라우저에 기억한다. 처음에는 브라우저 언어를 따른다.
+    var titles = { ko: '정영찬 | AI 엔지니어', en: 'Youngchan Jung | AI Engineer' };
+    function setLang(l, save) {
+      root.classList.toggle('lang-en', l === 'en');
+      root.lang = l;
+      document.title = titles[l];
+      document.querySelectorAll('[data-aria-ko]').forEach(function (el) { el.setAttribute('aria-label', el.getAttribute('data-aria-' + l)); });
+      document.querySelectorAll('[data-set-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === l)); });
+      if (save) { try { localStorage.setItem('lang', l); } catch (e) {} }
+    }
+    var saved = null;
+    try { saved = localStorage.getItem('lang'); } catch (e) {}
+    if (saved !== 'ko' && saved !== 'en') saved = /^ko/i.test(navigator.language || 'ko') ? 'ko' : 'en';
+    setLang(saved, false);
+    document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+      b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang'), true); });
+    });
+
+    // 길잡이: 고른 구역 하나만 보여 준다. 주소의 #이름으로 구역을 기억한다.
+    var views = Array.prototype.slice.call(document.querySelectorAll('[data-view]'));
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll('.rail a, .mini a'));
+    function show(id, focus) {
+      var target = id && document.getElementById(id);
+      if (!target || !target.hasAttribute('data-view')) target = views[0];
+      views.forEach(function (v) { v.hidden = v !== target; });
+      navLinks.forEach(function (a) {
+        if (a.getAttribute('href') === '#' + target.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+      window.scrollTo(0, 0);
+      if (focus) { target.setAttribute('tabindex', '-1'); target.focus({ preventScroll: true }); }
+    }
+    show(location.hash.slice(1), false);
+    window.addEventListener('hashchange', function () { show(location.hash.slice(1), true); });
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (a) show(a.getAttribute('href').slice(1), true);
+    });
+    // 흐름 그림과 그래프는 화면에 들어올 때 움직인다.
+    if ('IntersectionObserver' in window) {
+      var once = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); once.unobserve(e.target); } });
+      }, { threshold: 0.3 });
+      document.querySelectorAll('.flow, .kg').forEach(function (el) { once.observe(el); });
+    }
+
+    // 캐릭터: 키보드를 치다가 연필로 그래프를 그린다. 눈은 마우스를 따라간다.
+    var svg = document.querySelector('.buddy');
+    if (!svg || !svg.createSVGPoint) return;
+    var q = function (s) { return svg.querySelector(s); };
+    var body = q('#b-body'), handL = q('#b-hand-l'), handR = q('#b-hand-r'), pencil = q('#b-pencil'), gloveL = q('#b-glove-l');
+    var curve = q('#b-curve'), check = q('#b-check'), tassel = q('#b-tassel'), eyes = q('#b-eyes');
+    var pupils = [q('#b-pupil-l'), q('#b-pupil-r')], eyeAt = [{ x: 232, y: 236 }, { x: 288, y: 236 }];
+    var keys = Array.prototype.slice.call(svg.querySelectorAll('.key'));
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var L = 0;
+    function ready() {                              // 숨겨진 동안에는 길이와 좌표를 잴 수 없다
+      if (!svg.getScreenCTM()) return false;
+      if (!L) { L = curve.getTotalLength(); curve.style.strokeDasharray = L; }
+      return L > 0;
+    }
+    var REST_L = { x: 196, y: 330 }, REST_R = { x: 324, y: 330 }, TIP = { x: -34, y: -44 }, T = 14;
+    var pointer = null, pointerAt = -1e9, running = false, lastKey = -1;
+
+    function curvePoint(s) {
+      var m = svg.getScreenCTM().inverse().multiply(curve.getScreenCTM());
+      return curve.getPointAtLength(s * L).matrixTransform(m);
+    }
+    function ease(x) { return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+    function mix(a, b, k) { return a + (b - a) * k; }
+    function tap(sec, phase) { return Math.max(0, Math.sin(sec * 2 * Math.PI * 3.1 + phase)) * 10; }
+
+    function render(now) {
+      if (!ready()) return;
+      var sec = now / 1000, t = sec % T;
+      var bob = Math.sin(sec * 2 * Math.PI / 3.6) * 4, hop = 0;
+      var lx = REST_L.x, ly = REST_L.y, rx = REST_R.x, ry = REST_R.y;
+      var pen = 0, drawn = 0, curveOpacity = 0, checkOpacity = 0, look = { x: 260, y: 380 }, typing = 1;
+
+      if (t < 7) {                                   // 키보드
+        ly += tap(sec, 0); ry += tap(sec, 2.1);
+      } else if (t < 8) {                            // 연필 들고 종이로
+        var k1 = ease(t - 7), p0 = curvePoint(0);
+        lx = mix(REST_L.x, p0.x - TIP.x, k1); ly = mix(REST_L.y, p0.y - TIP.y, k1);
+        ry += tap(sec, 2.1) * (1 - k1); pen = k1; typing = 1 - k1; curveOpacity = 1;
+        look = { x: mix(260, p0.x, k1), y: mix(380, p0.y, k1) };
+      } else if (t < 11.5) {                         // 그래프 그리기
+        var s = ease((t - 8) / 3.5), p = curvePoint(s);
+        lx = p.x - TIP.x; ly = p.y - TIP.y; pen = 1; drawn = s; curveOpacity = 1; typing = 0; look = p;
+      } else if (t < 12.8) {                         // 다 그리고 좋아하기
+        var p1 = curvePoint(1), u = (t - 11.5) / 1.3;
+        lx = p1.x - TIP.x; ly = p1.y - TIP.y; pen = 1; drawn = 1; curveOpacity = 1; typing = 0;
+        hop = -Math.abs(Math.sin(u * Math.PI * 2)) * 8; checkOpacity = Math.min(1, u * 4); look = { x: 110, y: 110 };
+      } else {                                       // 다시 키보드로
+        var k2 = ease((t - 12.8) / 1.2), p2 = curvePoint(1);
+        lx = mix(p2.x - TIP.x, REST_L.x, k2); ly = mix(p2.y - TIP.y, REST_L.y, k2);
+        pen = 1 - k2; drawn = 1; curveOpacity = 1 - k2; checkOpacity = 1 - k2; typing = k2;
+        look = { x: mix(110, 260, k2), y: mix(110, 380, k2) };
+      }
+
+      body.setAttribute('transform', 'translate(0 ' + (bob + hop).toFixed(2) + ')');
+      handL.setAttribute('transform', 'translate(' + lx.toFixed(1) + ' ' + ly.toFixed(1) + ')');
+      handR.setAttribute('transform', 'translate(' + rx.toFixed(1) + ' ' + ry.toFixed(1) + ')');
+      pencil.setAttribute('opacity', pen.toFixed(2));
+      gloveL.setAttribute('transform', 'rotate(' + (pen * 115).toFixed(1) + ')');
+      curve.style.strokeDashoffset = (L * (1 - drawn)).toFixed(1);
+      curve.style.opacity = curveOpacity.toFixed(2);
+      check.setAttribute('opacity', checkOpacity.toFixed(2));
+      tassel.setAttribute('transform', 'rotate(' + (Math.sin(sec * 2 * Math.PI / 2.4) * 9 - hop).toFixed(1) + ' 322 144)');
+
+      var target = (now - pointerAt < 2500 && pointer) ? pointer : look;
+      for (var i = 0; i < 2; i++) {
+        var dx = target.x - eyeAt[i].x, dy = target.y - (eyeAt[i].y + bob + hop);
+        var d = Math.sqrt(dx * dx + dy * dy) || 1, r = Math.min(10, d * 0.09);
+        pupils[i].setAttribute('transform', 'translate(' + (dx / d * r).toFixed(2) + ' ' + (dy / d * r * 1.25).toFixed(2) + ')');
+      }
+      eyes.style.transform = (sec % 4.3 < 0.13) ? 'scaleY(0.12)' : '';
+
+      var k = typing > 0.5 ? (Math.floor(sec * 6.2) * 7) % keys.length : -1;
+      if (k !== lastKey) {
+        if (lastKey >= 0) keys[lastKey].classList.remove('on');
+        if (k >= 0) keys[k].classList.add('on');
+        lastKey = k;
+      }
+    }
+    function loop(now) { if (!running) return; render(now); requestAnimationFrame(loop); }
+
+    window.addEventListener('pointermove', function (e) {
+      var ctm = svg.getScreenCTM(); if (!ctm) return;
+      var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+      pointer = pt.matrixTransform(ctm.inverse()); pointerAt = performance.now();
+      if (reduce) { pointerAt = 1e15; render(1000); }
+    }, { passive: true });
+
+    if (reduce) {
+      render(1000);
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { if (es[0].isIntersecting) render(1000); }).observe(svg);
+      return;
+    }             // 움직임 줄이기: 멈춘 그림, 눈만 마우스를 따라감
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        var on = entries[0].isIntersecting;
+        if (on && !running) { running = true; requestAnimationFrame(loop); } else if (!on) { running = false; }
+      }).observe(svg);
+    } else { running = true; requestAnimationFrame(loop); }
+  })();
+</script>
+</body>
+</html>
